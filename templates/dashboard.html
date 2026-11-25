@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Dashboard</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark bg-success">
+
+    <div class="container-fluid">
+
+        <span class="navbar-brand">
+            Sistema Inventario Naturista
+        </span>
+
+        <a
+            href="/logout"
+            class="btn btn-light">
+
+            Cerrar Sesión
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<div class="container mt-4">
+
+
+    <h3>
+        Bienvenido {{ usuario }}
+    </h3>
+
+    <p>
+        Rol: <strong>{{ rol }}</strong>
+    </p>
+
+    <hr>
+
+
+    <!-- ============================ -->
+    <!-- RESUMEN -->
+    <!-- ============================ -->
+
+    <h4 class="mb-3">
+        Resumen del Sistema
+    </h4>
+
+
+    <div class="row g-3">
+
+
+        <!-- CATEGORIAS -->
+
+        <div class="col-md-4">
+
+            <div class="card text-white bg-success h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Categorías
+                    </h5>
+
+                    <h2>
+                        {{ total_categorias }}
+                    </h2>
+
+                    <p>
+                        Categorías registradas
+                    </p>
+
+                    <a
+                        href="/categorias"
+                        class="btn btn-light">
+
+                        Ver Categorías
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PRODUCTOS -->
+
+        <div class="col-md-4">
+
+            <div class="card text-white bg-primary h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Productos
+                    </h5>
+
+                    <h2>
+                        {{ total_productos }}
+                    </h2>
+
+                    <p>
+                        Productos activos
+                    </p>
+
+                    <a
+                        href="/productos"
+                        class="btn btn-light">
+
+                        Ver Productos
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROVEEDORES -->
+
+        <div class="col-md-4">
+
+            <div class="card text-white bg-info h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Proveedores
+                    </h5>
+
+                    <h2>
+                        {{ total_proveedores }}
+                    </h2>
+
+                    <p>
+                        Proveedores registrados
+                    </p>
+
+                    <a
+                        href="/proveedores"
+                        class="btn btn-light">
+
+                        Ver Proveedores
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- INVENTARIO -->
+
+        <div class="col-md-4">
+
+            <div class="card text-white bg-secondary h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Inventario
+                    </h5>
+
+                    <h2>
+                        {{ total_lotes }}
+                    </h2>
+
+                    <p>
+                        Lotes con existencia
+                    </p>
+
+                    <a
+                        href="/inventario"
+                        class="btn btn-light">
+
+                        Ver Inventario
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- VENCIDOS -->
+
+        <div class="col-md-4">
+
+            <div class="card text-white bg-danger h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Vencidos
+                    </h5>
+
+                    <h2>
+                        {{ total_vencidos }}
+                    </h2>
+
+                    <p>
+                        Lotes vencidos
+                    </p>
+
+                    <a
+                        href="/vencimientos"
+                        class="btn btn-light">
+
+                        Ver Vencimientos
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROXIMOS -->
+
+        <div class="col-md-4">
+
+            <div class="card bg-warning h-100">
+
+                <div class="card-body">
+
+                    <h5 class="card-title">
+                        Próximos a Vencer
+                    </h5>
+
+                    <h2>
+                        {{ total_proximos }}
+                    </h2>
+
+                    <p>
+                        Vencen en los próximos 30 días
+                    </p>
+
+                    <a
+                        href="/vencimientos"
+                        class="btn btn-dark">
+
+                        Revisar
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ============================ -->
+    <!-- ACCESOS -->
+    <!-- ============================ -->
+
+    <hr class="mt-5">
+
+
+    <h4 class="mb-3">
+        Accesos Rápidos
+    </h4>
+
+
+    <div class="d-flex gap-2 flex-wrap">
+
+
+        <a
+            href="/categorias"
+            class="btn btn-success">
+
+            Categorías
+
+        </a>
+
+
+        <a
+            href="/productos"
+            class="btn btn-primary">
+
+            Productos
+
+        </a>
+
+
+        <a
+            href="/proveedores"
+            class="btn btn-info">
+
+            Proveedores
+
+        </a>
+
+
+        <a
+            href="/inventario"
+            class="btn btn-secondary">
+
+            Inventario
+
+        </a>
+
+
+        <a
+            href="/vencimientos"
+            class="btn btn-danger">
+
+            Vencimientos
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
